@@ -1,0 +1,6 @@
+{
+  "name": "BAKERS",
+  "description": "Luxury artisanal bakery and café featuring specialty coffee, patisserie cakes, laminated pastries, wood-fired sourdough pizzas, and an editorial photography gallery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
