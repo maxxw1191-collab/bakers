@@ -17,7 +17,15 @@ export type GalleryCategory =
   | 'Desserts'
   | 'Food Presentation';
 
-export type PageView = 'home' | 'menu' | 'gallery' | 'favourites';
+export type ShowcaseGalleryCategory =
+  | 'All'
+  | 'Coffee Photography'
+  | 'Cakes & Pastries'
+  | 'Cafe Interiors'
+  | 'Bakery Preparation'
+  | 'Customer Experiences';
+
+export type PageView = 'home' | 'menu' | 'gallery' | 'reservations' | 'favourites';
 
 export type FulfillmentMode = 'delivery' | 'pickup';
 
@@ -64,6 +72,65 @@ export interface GalleryItem {
   cameraMeta: string;
   aspect: 'wide' | 'tall' | 'standard';
   image: ImageFraming;
+}
+
+export interface ShowcaseGalleryItem {
+  id: string;
+  title: string;
+  category: Exclude<ShowcaseGalleryCategory, 'All'>;
+  caption: string;
+  location: string;
+  cameraMeta: string;
+  heightClass: string;
+  image: ImageFraming;
+}
+
+export type ReservationStatus = 'confirmed' | 'cancelled';
+
+export interface ReservationRecord {
+  id: string;
+  reference: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  date: string; // YYYY-MM-DD
+  timeSlot: string; // e.g. "10:30"
+  guests: number;
+  specialRequests: string;
+  status: ReservationStatus;
+  createdAt: string;
+}
+
+export interface ReservationFormInput {
+  fullName: string;
+  email: string;
+  phone: string;
+  date: string;
+  timeSlot: string;
+  guests: number;
+  specialRequests: string;
+}
+
+export interface ReservationValidationErrors {
+  fullName?: string;
+  email?: string;
+  phone?: string;
+  date?: string;
+  timeSlot?: string;
+  guests?: string;
+  specialRequests?: string;
+  duplicate?: string;
+}
+
+export interface TimeSlotAvailability {
+  slot: string;
+  label: string;
+  period: 'Morning' | 'Afternoon' | 'Evening';
+  bookedGuests: number;
+  capacityGuests: number;
+  remainingGuests: number;
+  status: 'available' | 'limited' | 'full';
+  canFitParty: boolean;
 }
 
 export interface CheckoutFormInput {

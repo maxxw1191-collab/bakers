@@ -37,6 +37,11 @@
   h3,
   .font-display {
     font-family: var(--font-display);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: lining-nums tabular-nums;
   }
 
   h1,
